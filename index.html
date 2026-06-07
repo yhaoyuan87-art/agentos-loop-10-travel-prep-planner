@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Travel Prep Planner</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to planner controls</a>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Trip readiness workbench</p>
+        <h1>Travel Prep Planner</h1>
+        <p class="lede">Review curated packing and readiness actions before departure.</p>
+      </div>
+      <div class="trip-card" aria-label="Current trip profile">
+        <span class="trip-card__label">Upcoming trip</span>
+        <strong>Tokyo, Japan</strong>
+        <span>8 days - carry-on plus day pack</span>
+      </div>
+    </header>
+
+    <main class="app-shell" id="main-content">
+      <section class="control-panel" aria-labelledby="controls-title">
+        <div class="section-heading">
+          <p class="eyebrow">Plan controls</p>
+          <h2 id="controls-title">Narrow the prep list</h2>
+        </div>
+
+        <form class="filters" id="filters" aria-describedby="result-summary">
+          <div class="field field--wide">
+            <label for="search">Search prep items</label>
+            <input id="search" name="search" type="search" autocomplete="off" placeholder="Search passport, rainy, adapter, medication" aria-describedby="search-hint" aria-controls="prep-list item-detail result-summary">
+            <p class="field-hint" id="search-hint">Search names, categories, trip conditions, locations, risks, and next actions.</p>
+          </div>
+
+          <div class="field">
+            <label for="category-filter">Category</label>
+            <select id="category-filter" name="category" aria-controls="prep-list item-detail result-summary">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="urgency-filter">Urgency</label>
+            <select id="urgency-filter" name="urgency" aria-controls="prep-list item-detail result-summary">
+              <option value="all">All urgency levels</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="status-filter">Status</label>
+            <select id="status-filter" name="status" aria-controls="prep-list item-detail result-summary">
+              <option value="all">All statuses</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="condition-filter">Trip condition</label>
+            <select id="condition-filter" name="condition" aria-controls="prep-list item-detail result-summary">
+              <option value="all">All trip conditions</option>
+            </select>
+          </div>
+
+          <button class="reset-button" id="reset-button" type="button" aria-label="Reset all planner filters">Reset view</button>
+        </form>
+      </section>
+
+      <section class="summary-strip" aria-label="Readiness summary">
+        <article>
+          <span id="total-count">0</span>
+          <p>Visible items</p>
+        </article>
+        <article>
+          <span id="due-count">0</span>
+          <p>Need action</p>
+        </article>
+        <article>
+          <span id="packed-count">0</span>
+          <p>Already ready</p>
+        </article>
+      </section>
+
+      <section class="workbench" aria-label="Travel prep workbench">
+        <div class="list-region" aria-labelledby="prep-list-title">
+          <div class="list-toolbar">
+            <div>
+              <p class="eyebrow">Checklist</p>
+              <h2 id="prep-list-title">Prep items</h2>
+            </div>
+            <p id="result-summary" class="result-summary" aria-live="polite">Showing all items</p>
+          </div>
+
+          <div id="empty-state" class="empty-state" hidden>
+            <h3>No matching prep items</h3>
+            <p id="empty-copy">Try a broader term or reset the view to return to the full Tokyo trip checklist.</p>
+            <button type="button" id="empty-reset">Reset view</button>
+          </div>
+
+          <div id="prep-list" class="prep-list" role="list" aria-label="Filtered travel prep items"></div>
+        </div>
+
+        <aside class="detail-region" aria-labelledby="detail-title">
+          <p class="eyebrow">Selected item</p>
+          <div id="item-detail" class="item-detail">
+            <h2 id="detail-title">Select a prep item</h2>
+            <p>Choose an item from the checklist to see the risk note, packing location, and next action.</p>
+          </div>
+        </aside>
+      </section>
+
+      <noscript>
+        <section class="error-state" aria-labelledby="script-error-title">
+          <h2 id="script-error-title">Planner controls unavailable</h2>
+          <p>This static workbench needs JavaScript to filter prep items, update counts, and show item details. Enable JavaScript and reopen the file to review the trip checklist.</p>
+        </section>
+      </noscript>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
